@@ -13,10 +13,10 @@ Most of it is in private company repositories, so each picture opens its story o
 
 ## Public code
 
-Two university projects, since rebuilt as web apps that run with Docker.
+Two university projects, since rebuilt as FastAPI web apps with tests, CI and Docker.
 
-<a href="https://github.com/affan-jamal/_Linguoscope_-Sign-language-interpreter-"><img src="art/linguoscope.svg" width="50%" alt="Linguoscope: reads sign language letters from a webcam and says them out loud."></a><a
- href="https://github.com/affan-jamal/_Cognivue_Driver-monitoring-system"><img src="art/cognivue.svg" width="50%" alt="Cognivue: watches a driver through a camera and sounds an alarm when the eyes stay closed."></a>
+<a href="https://github.com/affan-jamal/linguoscope"><img src="art/linguoscope.svg" width="50%" alt="Linguoscope: reads sign language letters from a webcam and says them out loud."></a><a
+ href="https://github.com/affan-jamal/Cognivue"><img src="art/cognivue.svg" width="50%" alt="Cognivue: watches a driver through a camera and sounds an alarm when the eyes stay closed."></a>
 
 ## Tools I use most
 
