@@ -1,19 +1,22 @@
-# Affan Jamal
+<a href="https://affan-jamal.netlify.app"><picture><source media="(prefers-color-scheme: dark)" srcset="art/banner-dark.svg"><img src="art/banner-light.svg" width="100%" alt="Affan Jamal. I build backends, APIs and integrations."></picture></a>
 
 I'm a software engineer at Fegno Technologies. I build backends, APIs and integrations for SaaS products with Python, FastAPI, Django and PostgreSQL, and the React front ends on top of them.
 
-Most of my work is in private company repositories:
+## Work
 
-- **Finch Reward**, a loyalty platform: the APIs for sign-in, rewards and points earned from invoices, plus the background jobs that award and expire points.
-- **Ticket Management**: turns incoming email into tickets through Microsoft Graph.
-- **Medibook**, a healthcare booking marketplace: time zone-aware availability, and slots that can't be booked twice.
-- **Tapito**, a revenue intelligence platform: most of a new React application with over 80 screens.
+Most of it is in private company repositories, so each picture opens its story on my portfolio.
 
-## Public code to look at
+<a href="https://affan-jamal.netlify.app/#finch"><img src="art/finch.svg" width="50%" alt="Finch Reward, a loyalty platform: turns invoices from SAP into points. Python, FastAPI, Celery and PostgreSQL."></a><a
+ href="https://affan-jamal.netlify.app/#tickets"><img src="art/tickets.svg" width="50%" alt="Ticket Management: turns incoming email into tickets through Microsoft Graph. Python, FastAPI and Celery."></a><a
+ href="https://affan-jamal.netlify.app/#medibook"><img src="art/medibook.svg" width="50%" alt="Medibook, a healthcare booking marketplace: never books one time twice. Next.js, TypeScript and PostgreSQL."></a><a
+ href="https://affan-jamal.netlify.app/#tapito"><img src="art/tapito.svg" width="50%" alt="Tapito, a revenue intelligence platform: most of a new React application with over 80 screens."></a>
 
-- [**OpsPulse**](https://github.com/affan-jamal/opspulse): a data pipeline over a real e-commerce dataset. New results replace the old ones only when every quality check passes. In progress.
-- [**Task Manager API**](https://github.com/affan-jamal/task-manager-api): a small Django REST API with JWT login, filtering, search and tests.
-- [**Linguoscope**](https://github.com/affan-jamal/_Linguoscope_-Sign-language-interpreter-): reads sign language letters from a webcam and speaks them. A university project.
+## Public code
+
+Two university projects, since rebuilt as web apps that run with Docker.
+
+<a href="https://github.com/affan-jamal/_Linguoscope_-Sign-language-interpreter-"><img src="art/linguoscope.svg" width="50%" alt="Linguoscope: reads sign language letters from a webcam and says them out loud."></a><a
+ href="https://github.com/affan-jamal/_Cognivue_Driver-monitoring-system"><img src="art/cognivue.svg" width="50%" alt="Cognivue: watches a driver through a camera and sounds an alarm when the eyes stay closed."></a>
 
 ## Tools I use most
 
