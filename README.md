@@ -13,8 +13,9 @@ Most of it is in private company repositories, so each picture opens its story o
 
 ## Public code
 
-Two university projects, since rebuilt as FastAPI web apps with tests, CI and Docker.
+OpsPulse keeps two lists of orders equal, even when the program is killed in the middle. The other two are university projects, since rebuilt as FastAPI web apps. All three have tests, CI and Docker.
 
+<a href="https://github.com/affan-jamal/opspulse"><img src="art/opspulse.svg" width="100%" alt="OpsPulse: killed 100 times, and not one order lost. Python, FastAPI and PostgreSQL."></a>
 <a href="https://github.com/affan-jamal/linguoscope"><img src="art/linguoscope.svg" width="50%" alt="Linguoscope: reads sign language letters from a webcam and says them out loud."></a><a
  href="https://github.com/affan-jamal/Cognivue"><img src="art/cognivue.svg" width="50%" alt="Cognivue: watches a driver through a camera and sounds an alarm when the eyes stay closed."></a>
 

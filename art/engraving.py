@@ -11,25 +11,25 @@ def ramp(a, b, x):
     return x * x * (3 - 2 * x)
 
 
-def height(line, u, push):
+def height(line, u, push, count=LINES):
     """How far down line number `line` is at `u`. It bends gently, so a few rounds find it."""
     v = np.full_like(u, 0.3)
     for _ in range(12):
-        v = (line / LINES + u * SIN - push(u, v)) / COS
+        v = (line / count + u * SIN - push(u, v)) / COS
     return v
 
 
-def engrave(tone, left, size, push):
-    """One outline for every band of lines, and the way of the pen along the middle of them, there and back."""
-    (rows, n), u = tone.shape, np.linspace(0, 1, 181)
+def engrave(tone, left, size, push, count=LINES):
+    """`count` is how many lines go into a square as wide as the picture. One outline for every band of lines, and the way of the pen along the middle of them, there and back."""
+    (rows, n), u = tone.shape, np.linspace(0, 1, round(181 * count / LINES))
     bands = []
-    for band in range(int(-0.6 * LINES / PER_BAND), int((COS * rows / n + 0.3) * LINES / PER_BAND) + 1):
+    for band in range(int(-0.6 * count / PER_BAND), int((COS * rows / n + 0.3) * count / PER_BAND) + 1):
         d, inked = "", []
         for line in range(band * PER_BAND, (band + 1) * PER_BAND):
-            v = height(line, u, push)
+            v = height(line, u, push, count)
             inside = (v >= 0) & (v < rows / n)
             t = np.where(inside, tone[np.clip(v * n, 0, rows - 1).astype(int), np.clip(u * n, 0, n - 1).astype(int)], 0)
-            half = t / 2 / LINES / COS
+            half = t / 2 / count / COS
             on = np.flatnonzero(np.diff(np.r_[0, t > 0.03, 0].astype(int)))
             for a, b in zip(on[::2], on[1::2]):
                 if b - a < 2:
@@ -40,7 +40,7 @@ def engrave(tone, left, size, push):
                 inked += [a, b - 1]
         if d:
             a, b = min(inked), max(inked) + 1
-            way = np.c_[u, height((band + 0.5) * PER_BAND, u, push)][a:b:5] * size + [left, 0]
+            way = np.c_[u, height((band + 0.5) * PER_BAND, u, push, count)][a:b:5] * size + [left, 0]
             bands.append((d, way[::-1] if len(bands) % 2 else way))
     return bands
 

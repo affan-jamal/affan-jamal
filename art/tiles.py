@@ -6,10 +6,11 @@ import sys
 
 import numpy as np
 
-from engraving import WIPE, drawn, engrave, ramp
+from engraving import LINES, WIPE, drawn, engrave, ramp
 from kit import DEEP, OUT, SIGNAL, save, text
 
 WIDE, HIGH, ART = 414, 326, 228  # the tile, and how much of it is the drawing
+FULL = 2 * (WIDE + 8)  # a tile as wide as two
 INK = "#141113"
 GROUNDS = {  # ground, lines, words, quiet words, the flat shape, its shaded side
     "signal": (SIGNAL, DEEP, INK, DEEP, "#ffffff", DEEP),
@@ -55,18 +56,19 @@ def soften(a, r):
 
 def over(a, u, v):
     """The value of `a` at places in the tile, for the lines to bend by."""
-    return a[np.clip(v * WIDE, 0, ART - 1).astype(int), np.clip(u * WIDE, 0, WIDE - 1).astype(int)]
+    wide = a.shape[1]
+    return a[np.clip(v * wide, 0, ART - 1).astype(int), np.clip(u * wide, 0, wide - 1).astype(int)]
 
 
 class View:
     """A camera without perspective, and the light. `at` gives the place of a point in the tile."""
 
-    def __init__(self, turn, tilt, scale, cx, cy, floor=None):
+    def __init__(self, turn, tilt, scale, cx, cy, floor=None, wide=WIDE):
         t, s = np.radians(turn), np.radians(tilt)
         self.right = np.array([np.cos(t), 0, -np.sin(t)])
         self.toward = np.array([np.sin(t) * np.cos(s), np.sin(s), np.cos(t) * np.cos(s)])
         self.up = np.cross(self.toward, self.right)
-        self.scale, self.cx, self.cy, self.floor = scale, cx, cy, floor
+        self.scale, self.cx, self.cy, self.floor, self.wide = scale, cx, cy, floor, wide
 
     def at(self, *p):
         return self.cx + self.scale * (np.array(p) @ self.right), self.cy - self.scale * (np.array(p) @ self.up)
@@ -76,7 +78,7 @@ class View:
 
     def look(self, shape):
         """Light (0 to 1), nearness, what is hit, and the shadow on the floor, for every pixel of the drawing."""
-        y, x = np.mgrid[0:ART, 0:WIDE] + 0.5
+        y, x = np.mgrid[0:ART, 0 : self.wide] + 0.5
         start = ((x - self.cx) / self.scale)[..., None] * self.right + ((self.cy - y) / self.scale)[..., None] * self.up + 6 * self.toward
         start, far = start.reshape(-1, 3), np.zeros(x.size)
         todo = np.arange(x.size)
@@ -112,10 +114,10 @@ class View:
 def lines(light, near, hit, shadow, dark, bend=0.09):
     """Turns light into lines that run over the shape."""
     tone = np.where(hit, np.clip(light * 1.02, 0.1, 0.92), 0) if dark else np.where(hit, np.clip(1.08 - 1.05 * light, 0.12, 0.95), shadow * 0.5)
-    soft = soften(near, 9)
+    soft, wide = soften(near, 9), tone.shape[1]
     # The drawing fades where it meets the words.
-    tone = tone * (1 - ramp(ART - 26, ART - 2, np.mgrid[0:ART, 0:WIDE][0]))
-    return engrave(tone, 0, WIDE, lambda u, v: bend * over(soft, u, v))
+    tone = tone * (1 - ramp(ART - 26, ART - 2, np.mgrid[0:ART, 0:wide][0]))
+    return engrave(tone, 0, wide, lambda u, v: bend * WIDE / wide * over(soft, u, v), round(LINES * wide / WIDE))
 
 
 def edge(d, c, wide=2.6):
@@ -123,7 +125,8 @@ def edge(d, c, wide=2.6):
 
 
 def beat(name, frames, extra=""):
-    """A movement of 6 seconds that starts when the drawing is there. The third round stops at its last picture (90%)."""
+    """A movement of 6 seconds that starts when the drawing is there. The third round stops at its last picture (90%).
+    Without movement a shape stands where its own style puts it: give that in `extra` if it is not where it was drawn."""
     return f".{name}{{transform-box:fill-box;transform-origin:center;{extra}animation:{name} 6s 1.4s {OUT} 2.9 both}}@keyframes {name}{{{frames}}}"
 
 
@@ -275,6 +278,65 @@ def cognivue(c):
     return "", eye(True), shut + f'<g class="k">{dots}</g>', style
 
 
+def opspulse(c):
+    v = View(-28, 10, 74, 474, 166, floor=0, wide=FULL)
+    belt, half, gate, drum, r, thick = 0.26, 0.36, -0.55, 3.3, 0.86, 0.42
+    a, out, in_, high, low = 0.13, 1.08, 0.82, 1.84, 1.56  # the gate: half its depth, and its outer and inner sizes
+
+    def shape(p):
+        posts = [box(p, (gate, high / 2, z), (a, high / 2, a), 0.02) for z in (a - out, out - a)]
+        stack = [disc(p, (drum, thick * (i + 0.5), 0), r, thick / 2) for i in range(3)]
+        track = np.maximum(box(p, (-2.6, belt / 2, 0), (5.6, belt / 2, 0.52), 0.02), p @ v.right - drum * v.right[0] + r)  # up to the stack
+        return union(track, *posts, box(p, (gate, (high + low) / 2, 0), (a, (high - low) / 2, out), 0.02), *stack)
+
+    bands = lines(*v.look(shape), False, 0)
+    rx, ry, h = r * v.scale, r * v.scale * v.toward[1], thick * v.scale * v.up[1]
+    x, top = v.at(drum, 3 * thick, 0)
+
+    def wall(y, h):
+        return f"M{x - rx:.1f} {y:.1f}v{h:.1f}a{rx:.1f} {ry:.1f} 0 0 0 {2 * rx:.1f} 0v{-h:.1f}"
+
+    def lid(fill, extra=""):
+        return f'<ellipse cx="{x:.1f}" cy="{top:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" fill="{fill}" stroke="{c[1]}" stroke-width="2.6" {extra}/>'
+
+    def on_gate(*points):
+        return v.path(*[(gate + d, y, z) for d, y, z in points])
+
+    # The front post and the stack stand before the belt, and whatever travels on it.
+    post = on_gate((-a, 0, in_), (-a, 0, out), (a, 0, out), (a, high, out), (a, high, in_), (-a, high, in_))
+    hole = f'<clipPath id="in"><path clip-rule="evenodd" d="M0 0H{FULL}V{ART}H0z{post}{wall(top, 3 * h)}a{rx:.1f} {ry:.1f} 0 0 0 {-2 * rx:.1f} 0z"/></clipPath>'
+    hole += f'<clipPath id="gap"><path d="{on_gate((0, belt, -in_), (0, belt, in_), (0, low, in_), (0, low, -in_))}"/></clipPath>'
+    rims = "".join(edge(wall(top + i * h, h), c[1]) for i in range(3)) + lid("none", 'class="k"')
+    rims += '<g clip-path="url(#in)">' + "".join(edge(v.path((-8, y, z), (drum, y, z))[:-1], c[1], 2.2) for y, z in ((0, 0.52), (belt, 0.52), (belt, -0.52))) + "</g>"
+    frame = on_gate((-a, 0.36, -out), (-a, high, -out), (-a, high, out), (-a, 0, out), (-a, 0, in_), (-a, low, in_), (-a, low, -in_), (-a, 0.36, -in_))[:-1]
+    frame += on_gate((-a, high, -out), (a, high, -out), (a, high, out), (a, 0, out), (-a, 0, out))[:-1] + on_gate((-a, high, out), (a, high, out))[:-1]
+    rims += edge(frame, c[1], 2.2)
+    # What was checked arrives in the stack: its upper layer fills.
+    new = f'<g class="n"><path d="{wall(top, h)}" fill="{c[4]}" stroke="{c[1]}" stroke-width="2.6"/>{lid(c[4])}</g>'
+
+    def block(name, face, side, line, mark=""):
+        n, y, up = half, belt, belt + 2 * half
+        faces = [((-n, y, n), (n, y, n), (n, up, n), (-n, up, n)), ((-n, up, n), (n, up, n), (n, up, -n), (-n, up, -n)), ((-n, y, n), (-n, up, n), (-n, up, -n), (-n, y, -n))]
+        body = "".join(f'<path d="{v.path(*f)}" fill="{fill}"/>' for f, fill in zip(faces, (face, face, side)))
+        return f'<g class="{name}" stroke="{line}" stroke-width="2.6" stroke-linejoin="round">{body}{mark}</g>'
+
+    def to(x):  # along the belt
+        (ax, ay), (bx, by) = v.at(0, 0, 0), v.at(x, 0, 0)
+        return f"transform:translate({bx - ax:.1f}px,{by - ay:.1f}px)"
+
+    b, m = 0.17, belt + half
+    cross = "".join(f'<path d="{v.path((-b, m - s, half), (b, m + s, half))[:-1]}" stroke-width="7" stroke-linecap="round"/>' for s in (b, -b))
+    bar = f'<g clip-path="url(#gap)"><path class="g" d="{on_gate((0, belt, -in_), (0, belt, in_), (0, low, in_), (0, low, -in_))}" fill="{c[4]}" stroke="{c[1]}" stroke-width="5"/></g>'
+    away, stop, even = to(-8.3), gate - half - 0.3, "animation-timing-function:linear"
+    # Two good ones go through. Then the gate shuts, and the bad one bumps into it.
+    style = beat("q", f"0%{{{away};{even}}}30%,to{{{to(drum)}}}", to(drum) + ";") + beat("r", f"0%,12%{{{away};{even}}}42%,to{{{to(drum)}}}", to(drum) + ";")
+    style += beat("w", f"0%,27%{{opacity:1;{away};{even}}}53%,57%,90%{{opacity:1;{to(stop)}}}55%{{{to(stop - 0.16)}}}95%,to{{opacity:0;{to(stop)}}}", to(stop) + ";")
+    style += beat("g", "0%,40%{transform:translateY(-110px)}47%,90%{transform:none}96%,to{transform:translateY(-110px)}")
+    style += beat("n", "0%,29%{opacity:0;transform:translateY(-14px)}37%,90%{opacity:1;transform:none}" + GONE)
+    good = block("q", c[4], c[1], c[1]) + block("r", c[4], c[1], c[1])
+    return "", bands, hole + rims + new + f'<g clip-path="url(#in)">{good}</g>' + bar + block("w", c[1], c[1], c[0], cross), style
+
+
 # In pairs, as they stand in the README. The gap between two tiles is part of the pictures, so that nothing but the width decides it.
 TILES = [
     (finch, "signal", "Finch Reward", "Turns invoices into points"),
@@ -283,6 +345,7 @@ TILES = [
     (tapito, "deep", "Tapito", "80+ new screens in React"),
     (linguoscope, "deep", "Linguoscope", "Reads hand signs aloud"),
     (cognivue, "pale", "Cognivue", "Sees a driver nod off"),
+    (opspulse, "signal", "OpsPulse", "Killed 100 times, and not one order lost"),
 ]
 
 if __name__ == "__main__":
@@ -291,6 +354,7 @@ if __name__ == "__main__":
             continue
         c = GROUNDS[ground]
         behind, bands, front, style = make(c)
-        body = f'<g transform="translate({i % 2 * 8} 0)"><clipPath id="t"><rect width="{WIDE}" height="{HIGH}" rx="16"/></clipPath><g clip-path="url(#t)"><rect width="{WIDE}" height="{HIGH}" fill="{c[0]}"/>{behind}<g class="e">{drawn(bands, c[1], 0.1, 1.5)}</g>{front}</g>'
+        wide, gap = (FULL, 0) if make is opspulse else (WIDE, 8)
+        body = f'<g transform="translate({i % 2 * gap} 0)"><clipPath id="t"><rect width="{wide}" height="{HIGH}" rx="16"/></clipPath><g clip-path="url(#t)"><rect width="{wide}" height="{HIGH}" fill="{c[0]}"/>{behind}<g class="e">{drawn(bands, c[1], 0.1, 1.5)}</g>{front}</g>'
         body += text(name, 26, 266, 38, c[2]) + text(what, 26, 302, 28, c[3]) + "</g>"
-        save(make.__name__, HIGH + 8, WIPE + EDGES + style, body, WIDE + 8)
+        save(make.__name__, HIGH + 8, WIPE + EDGES + style, body, wide + gap)

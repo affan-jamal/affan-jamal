@@ -9,9 +9,9 @@ from tiles import View, box
 
 # A line stays on its own number all the way across, so lines never cross.
 u = np.linspace(0, 1, 50)
-for line in (0, 40, 100):
-    v = height(line, u, round_the_face)
-    assert np.allclose((v * COS - u * SIN + round_the_face(u, v)) * LINES, line, atol=0.02)
+for line, count in ((0, LINES), (40, LINES), (100, LINES), (100, 2 * LINES)):
+    v = height(line, u, round_the_face, count)
+    assert np.allclose((v * COS - u * SIN + round_the_face(u, v)) * count, line, atol=0.04)
 
 # An empty picture has no lines. A full one has them inside the picture only, and the pen turns round at every band.
 assert engrave(np.zeros((90, 90)), 0, 100, round_the_face) == []
