@@ -14,19 +14,19 @@ The code belongs to the company or its clients, so each name links to its story 
 
 <table>
 <tr>
-<td width="72"><img src="vectors/finch.svg" width="72" height="72" alt=""></td>
-<td><a href="https://affan-jamal.netlify.app/#finch"><b>Finch Reward</b></a> · Loyalty platform<br>APIs and background jobs that turn invoices from SAP into points, and handle their expiry and notifications.<br><sub>Python · FastAPI · Celery · PostgreSQL</sub></td>
+<td width="98"><img src="vectors/finch.svg" width="72" height="72" alt=""></td>
+<td><a href="https://affan-jamal.netlify.app/#finch"><b>Finch Reward</b></a> · Loyalty platform<br>APIs and background jobs that turn invoices from SAP into loyalty points, and handle their cooldowns, expiry and notifications.<br><sub>Python · FastAPI · Celery · PostgreSQL</sub></td>
 </tr>
 <tr>
-<td width="72"><img src="vectors/tickets.svg" width="72" height="72" alt=""></td>
+<td width="98"><img src="vectors/tickets.svg" width="72" height="72" alt=""></td>
 <td><a href="https://affan-jamal.netlify.app/#tickets"><b>Ticket Management</b></a> · Support desk<br>Ticket workflows, user roles, and tickets created straight from incoming email.<br><sub>Python · FastAPI · Celery · Microsoft Graph</sub></td>
 </tr>
 <tr>
-<td width="72"><img src="vectors/medibook.svg" width="72" height="72" alt=""></td>
+<td width="98"><img src="vectors/medibook.svg" width="72" height="72" alt=""></td>
 <td><a href="https://affan-jamal.netlify.app/#medibook"><b>Medibook</b></a> · Healthcare booking<br>Customer, practitioner and admin portals, with time zones and protection against double bookings.<br><sub>Next.js · TypeScript · PostgreSQL</sub></td>
 </tr>
 <tr>
-<td width="72"><img src="vectors/tapito.svg" width="72" height="72" alt=""></td>
+<td width="98"><img src="vectors/tapito.svg" width="72" height="72" alt=""></td>
 <td><a href="https://affan-jamal.netlify.app/#tapito"><b>Tapito</b></a> · Revenue intelligence<br>Most of a new React application with over 80 screens, replacing a Django dashboard.<br><sub>React · TypeScript · Playwright</sub></td>
 </tr>
 </table>
@@ -35,19 +35,19 @@ The code belongs to the company or its clients, so each name links to its story 
 
 <table>
 <tr>
-<td width="72"><img src="vectors/portholder.svg" width="72" height="72" alt=""></td>
+<td width="98"><img src="vectors/portholder.svg" width="72" height="72" alt=""></td>
 <td><a href="https://github.com/affan-jamal/PortHolder"><b>PortHolder</b></a><br>Shows which program is using a file, drive, camera or port, and closes it. A 1 MB app for Windows, with an early Mac edition.<br><sub>Rust · Win32</sub></td>
 </tr>
 <tr>
-<td width="72"><img src="vectors/opspulse.svg" width="72" height="72" alt=""></td>
+<td width="98"><img src="vectors/opspulse.svg" width="72" height="72" alt=""></td>
 <td><a href="https://github.com/affan-jamal/opspulse"><b>OpsPulse</b></a><br>Keeps two lists of orders equal through crashes and outages. Killed 100 times in its test with 99,441 orders, and none were wrong at the end.<br><sub>Python · FastAPI · PostgreSQL</sub></td>
 </tr>
 <tr>
-<td width="72"><img src="vectors/linguoscope.svg" width="72" height="72" alt=""></td>
+<td width="98"><img src="vectors/linguoscope.svg" width="72" height="72" alt=""></td>
 <td><a href="https://github.com/affan-jamal/linguoscope"><b>Linguoscope</b></a><br>Reads sign language letters from a webcam and says them out loud. University project, since rebuilt.<br><sub>FastAPI · MediaPipe · ONNX Runtime</sub></td>
 </tr>
 <tr>
-<td width="72"><img src="vectors/cognivue.svg" width="72" height="72" alt=""></td>
+<td width="98"><img src="vectors/cognivue.svg" width="72" height="72" alt=""></td>
 <td><a href="https://github.com/affan-jamal/Cognivue"><b>Cognivue</b></a><br>Sounds an alarm when a driver's eyes stay closed. University project, since rebuilt.<br><sub>FastAPI · MediaPipe</sub></td>
 </tr>
 </table>
