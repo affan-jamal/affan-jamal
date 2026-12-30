@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 148" width="100%" role="img" aria-label="Career and Education Timeline: B.E. CSE 2021-2025, AI Data Scientist 2025, Associate Software Engineer 2026-Now">
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .line { stroke: #d0d7de; stroke-width: 2; }
+    .line-active { stroke: #0969da; stroke-width: 2; }
+    .date { font: 600 10px ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.05em; fill: #57606a; }
+    .date-active { font: 600 10px ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.05em; fill: #0969da; }
+    .role { font: 600 13.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .org { font: 400 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #57606a; }
+  </style>
+
+  <rect x="0.5" y="0.5" width="919" height="147" rx="12" class="bg" stroke-width="1"/>
+
+  <!-- Timeline rail -->
+  <line x1="60" y1="54" x2="350" y2="54" class="line"/>
+  <line x1="350" y1="54" x2="630" y2="54" class="line-active"/>
+  <line x1="630" y1="54" x2="860" y2="54" class="line-active" stroke-dasharray="5 5" opacity="0.6"/>
+
+  <!-- Node 1: Education -->
+  <circle cx="60" cy="54" r="6" fill="#ffffff" stroke="#8c959f" stroke-width="2"/>
+  <text x="60" y="34" class="date">2021 — 2025</text>
+  <text x="60" y="88" class="role">B.E. Computer Science</text>
+  <text x="60" y="108" class="org">Visvesvaraya Technological University</text>
+  <text x="60" y="124" class="org">CGPA 8.6 / 10</text>
+
+  <!-- Node 2: AI Data Scientist -->
+  <circle cx="350" cy="54" r="6" fill="#ffffff" stroke="#8c959f" stroke-width="2"/>
+  <text x="350" y="34" class="date">JAN — MAY 2025</text>
+  <text x="350" y="88" class="role">AI Data Scientist</text>
+  <text x="350" y="108" class="org">CIODS, Yenepoya University</text>
+  <text x="350" y="124" class="org">Applied ML &amp; Computer Vision</text>
+
+  <!-- Node 3: Current Role -->
+  <circle cx="630" cy="54" r="11" fill="#0969da" opacity="0.14"/>
+  <circle cx="630" cy="54" r="6" fill="#0969da"/>
+  <text x="630" y="34" class="date-active">2026 — NOW</text>
+  <text x="630" y="88" class="role">Associate Software Engineer</text>
+  <text x="630" y="108" class="org">Fegno Technologies</text>
+  <text x="630" y="124" class="org">SaaS Backends · APIs · Integrations</text>
+</svg>
