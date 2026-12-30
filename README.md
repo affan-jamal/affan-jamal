@@ -1,28 +1,67 @@
-<a href="https://affan-jamal.netlify.app"><picture><source media="(prefers-color-scheme: dark)" srcset="art/banner-dark.svg"><img src="art/banner-light.svg" width="100%" alt="Affan Jamal. I build backends, APIs and integrations."></picture></a>
+# Affan Jamal
 
-I'm a software engineer at Fegno Technologies. I build backends, APIs and integrations for SaaS products with Python, FastAPI, Django and PostgreSQL, and the React front ends on top of them.
+**Associate Software Engineer at Fegno Technologies**
 
-## Work
-
-Most of it is in private company repositories, so each picture opens its story on my portfolio.
-
-<a href="https://affan-jamal.netlify.app/#finch"><img src="art/finch.svg" width="50%" alt="Finch Reward, a loyalty platform: turns invoices from SAP into points. Python, FastAPI, Celery and PostgreSQL."></a><a
- href="https://affan-jamal.netlify.app/#tickets"><img src="art/tickets.svg" width="50%" alt="Ticket Management: turns incoming email into tickets through Microsoft Graph. Python, FastAPI and Celery."></a><a
- href="https://affan-jamal.netlify.app/#medibook"><img src="art/medibook.svg" width="50%" alt="Medibook, a healthcare booking marketplace: never books one time twice. Next.js, TypeScript and PostgreSQL."></a><a
- href="https://affan-jamal.netlify.app/#tapito"><img src="art/tapito.svg" width="50%" alt="Tapito, a revenue intelligence platform: most of a new React application with over 80 screens."></a>
-
-## Public code
-
-OpsPulse keeps two lists of orders equal, even when the program is killed in the middle. The other two are university projects, since rebuilt as FastAPI web apps. All three have tests, CI and Docker.
-
-<a href="https://github.com/affan-jamal/opspulse"><img src="art/opspulse.svg" width="100%" alt="OpsPulse: killed 100 times, and not one order lost. Python, FastAPI and PostgreSQL."></a>
-<a href="https://github.com/affan-jamal/linguoscope"><img src="art/linguoscope.svg" width="50%" alt="Linguoscope: reads sign language letters from a webcam and says them out loud."></a><a
- href="https://github.com/affan-jamal/Cognivue"><img src="art/cognivue.svg" width="50%" alt="Cognivue: watches a driver through a camera and sounds an alarm when the eyes stay closed."></a>
-
-## Tools I use most
-
-Python, FastAPI, Django, PostgreSQL, SQLAlchemy, Celery, Redis, Docker, TypeScript, React, Next.js, Playwright
-
-## Contact
+I build backends, APIs and integrations for SaaS products with Python, FastAPI, Django and PostgreSQL, and the React front ends on top of them.
 
 [Portfolio](https://affan-jamal.netlify.app) · [LinkedIn](https://linkedin.com/in/affan-jamal) · [affanjamal.c@gmail.com](mailto:affanjamal.c@gmail.com)
+
+<a href="https://affan-jamal.netlify.app/#finch"><picture><source media="(max-width: 600px)" srcset="vectors/trace-phone.svg"><img src="vectors/trace.svg" width="100%" alt="One invoice becomes points. SAP sends an invoice, and FastAPI checks it and answers 202 Accepted. In the background Redis holds the job, Celery works out the points, PostgreSQL saves them, and Celery tells the member."></picture></a>
+
+## Selected work
+
+The code belongs to the company or its clients, so each name links to its story on my portfolio.
+
+<table>
+<tr>
+<td width="72"><img src="vectors/finch.svg" width="72" height="72" alt=""></td>
+<td><a href="https://affan-jamal.netlify.app/#finch"><b>Finch Reward</b></a> · Loyalty platform<br>APIs and background jobs that turn invoices from SAP into points, and handle their expiry and notifications.<br><sub>Python · FastAPI · Celery · PostgreSQL</sub></td>
+</tr>
+<tr>
+<td width="72"><img src="vectors/tickets.svg" width="72" height="72" alt=""></td>
+<td><a href="https://affan-jamal.netlify.app/#tickets"><b>Ticket Management</b></a> · Support desk<br>Ticket workflows, user roles, and tickets created straight from incoming email.<br><sub>Python · FastAPI · Celery · Microsoft Graph</sub></td>
+</tr>
+<tr>
+<td width="72"><img src="vectors/medibook.svg" width="72" height="72" alt=""></td>
+<td><a href="https://affan-jamal.netlify.app/#medibook"><b>Medibook</b></a> · Healthcare booking<br>Customer, practitioner and admin portals, with time zones and protection against double bookings.<br><sub>Next.js · TypeScript · PostgreSQL</sub></td>
+</tr>
+<tr>
+<td width="72"><img src="vectors/tapito.svg" width="72" height="72" alt=""></td>
+<td><a href="https://affan-jamal.netlify.app/#tapito"><b>Tapito</b></a> · Revenue intelligence<br>Most of a new React application with over 80 screens, replacing a Django dashboard.<br><sub>React · TypeScript · Playwright</sub></td>
+</tr>
+</table>
+
+## Open source
+
+<table>
+<tr>
+<td width="72"><img src="vectors/portholder.svg" width="72" height="72" alt=""></td>
+<td><a href="https://github.com/affan-jamal/PortHolder"><b>PortHolder</b></a><br>Shows which program is using a file, drive, camera or port, and closes it. A 1 MB app for Windows, with an early Mac edition.<br><sub>Rust · Win32</sub></td>
+</tr>
+<tr>
+<td width="72"><img src="vectors/opspulse.svg" width="72" height="72" alt=""></td>
+<td><a href="https://github.com/affan-jamal/opspulse"><b>OpsPulse</b></a><br>Keeps two lists of orders equal through crashes and outages. Killed 100 times in its test with 99,441 orders, and none were wrong at the end.<br><sub>Python · FastAPI · PostgreSQL</sub></td>
+</tr>
+<tr>
+<td width="72"><img src="vectors/linguoscope.svg" width="72" height="72" alt=""></td>
+<td><a href="https://github.com/affan-jamal/linguoscope"><b>Linguoscope</b></a><br>Reads sign language letters from a webcam and says them out loud. University project, since rebuilt.<br><sub>FastAPI · MediaPipe · ONNX Runtime</sub></td>
+</tr>
+<tr>
+<td width="72"><img src="vectors/cognivue.svg" width="72" height="72" alt=""></td>
+<td><a href="https://github.com/affan-jamal/Cognivue"><b>Cognivue</b></a><br>Sounds an alarm when a driver's eyes stay closed. University project, since rebuilt.<br><sub>FastAPI · MediaPipe</sub></td>
+</tr>
+</table>
+
+## Skills
+
+- **Backend:** Python, FastAPI, Django, SQLAlchemy, Celery, Redis
+- **Integrations:** REST APIs, SAP, Microsoft Graph, Zoho, OAuth2, JWT
+- **Front end:** TypeScript, React, Next.js
+- **Data:** PostgreSQL, MySQL, Pandas, scikit-learn
+- **Testing and delivery:** Playwright, Vitest, Docker, Git
+
+## Background
+
+- **Associate Software Engineer**, Fegno Technologies, January 2026 to now
+- **AI Data Scientist**, CIODS, Yenepoya University, January to October 2025
+- **B.E. Computer Science and Engineering**, Visvesvaraya Technological University, 2021 to 2025
